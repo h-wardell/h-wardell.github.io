@@ -1,0 +1,25 @@
+version: 2
+
+# GitGuardian / ggshield secret-scanning configuration.
+# Docs: https://docs.gitguardian.com/ggshield-docs/configuration
+#
+# Anything listed here is still scanned by default; only the paths below are
+# skipped, and they are all generated or vendored content.
+
+secret:
+  ignored_paths:
+    - "**/node_modules/**"
+    - "**/vendor/**"
+    - "**/_site/**"
+    - "**/*.min.js"
+    - "**/*.min.css"
+    - "**/*.map"
+    - "**/package-lock.json"
+    - "**/Gemfile.lock"
+
+  # Example of an inline allowance, kept commented out on purpose:
+  # ignored_matches:
+  #   - name: "example placeholder"
+  #     match: "AKIAIOSFODNN7EXAMPLE"
+
+verbose: false
