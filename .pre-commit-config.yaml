@@ -1,0 +1,42 @@
+# pre-commit hooks for this Jekyll site.
+# Docs: https://pre-commit.com  |  CI: https://pre-commit.ci
+#
+# Run locally once with:
+#   pipx install pre-commit && pre-commit install
+# then `pre-commit run --all-files` before the first push.
+
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_schedule: monthly
+  autoupdate_commit_msg: "[pre-commit.ci] pre-commit autoupdate"
+  skip: []
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        # Generated / vendored assets are excluded to keep the diff reviewable.
+        exclude: ^(assets/js/main\.min\.js|assets/css/main\.min\.css|_site/|files/)
+      - id: end-of-file-fixer
+        exclude: ^(assets/js/main\.min\.js|assets/css/main\.min\.css|_site/|files/)
+      - id: check-yaml
+        exclude: ^(_site/|_drafts/.*\.md$)
+      - id: check-json
+        exclude: ^(node_modules/|_site/)
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=2000"]
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+        exclude: ^(files/|_site/)
+      - id: detect-private-key
+
+  - repo: https://github.com/pre-commit-ci/pre-commit-ci-config
+    rev: v1.6.1
+    hooks:
+      - id: check-pre-commit-ci-config

@@ -1,0 +1,55 @@
+# CodeRabbit configuration
+# Docs: https://docs.coderabbit.ai/reference/configuration
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill"                 # "chill" = fewer, higher-signal comments
+  request_changes_workflow: false  # never block a merge on CodeRabbit alone
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+      - master
+
+  # Skip binary/noisy paths so reviews focus on content and layouts.
+  path_filters:
+    - "!**/*.pdf"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.svg"
+    - "!**/*.webp"
+    - "!**/node_modules/**"
+    - "!**/vendor/**"
+    - "!**/_site/**"
+    - "!**/*.min.js"
+    - "!**/*.min.css"
+    - "!files/**"
+
+  path_instructions:
+    - path: "_posts/**"
+      instructions: >
+        Blog post changes: check front matter (layout, title, date, categories, tags),
+        internal links, and Liquid syntax. Do not suggest reformatting prose.
+    - path: "_pages/**"
+      instructions: >
+        Check that YAML front matter stays valid (permalink, title, nav, nav_order).
+    - path: "vercel.json"
+      instructions: >
+        Check that the build command and output directory still match the Jekyll setup.
+    - path: ".github/workflows/**"
+      instructions: >
+        Flag any workflow that needs write permissions it does not declare, and any secret
+        referenced but never defined.
+
+chat:
+  auto_reply: true
